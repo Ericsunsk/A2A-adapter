@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-a2a-adapter"
+version = "0.1.0"
+description = "A conservative A2A adapter that exposes Codex CLI as an A2A agent."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "a2a-sdk[http-server]>=0.3.0",
+  "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+codex-a2a-adapter = "codex_a2a_adapter.server:main"
+
+[tool.setuptools.packages.find]
+include = ["codex_a2a_adapter*"]
